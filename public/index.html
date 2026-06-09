@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Secure Card Encryption - Protect Your Financial Data</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-content">
+        <h1>🔒 Secure Card Encryption</h1>
+        <p class="subtitle">Client-side encryption for sensitive financial data</p>
+      </div>
+      <div class="security-badge">
+        <span class="badge-text">🛡️ End-to-End Encrypted</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Card Preview Section -->
+      <section class="card-section">
+        <div class="card-preview" id="cardPreview">
+          <div class="card-inner">
+            <div class="card-logo">💳</div>
+            <div class="card-number">•••• •••• •••• 0000</div>
+            <div class="card-details">
+              <div>
+                <span class="label">Card Holder</span>
+                <span class="value" id="holderDisplay">Your Name</span>
+              </div>
+              <div>
+                <span class="label">Expires</span>
+                <span class="value" id="expiryDisplay">MM/YY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Section -->
+      <section class="form-section">
+        <form id="cardForm" class="card-form">
+          <h2>Enter Card Details</h2>
+
+          <!-- Card Holder Name -->
+          <div class="form-group">
+            <label for="cardHolder" class="form-label">Card Holder Name</label>
+            <input
+              type="text"
+              id="cardHolder"
+              placeholder="John Doe"
+              class="form-input"
+              autocomplete="off"
+              required
+            />
+            <span class="error-message" id="holderError"></span>
+          </div>
+
+          <!-- Card Number -->
+          <div class="form-group">
+            <label for="cardNumber" class="form-label">Card Number</label>
+            <input
+              type="text"
+              id="cardNumber"
+              placeholder="1234 5678 9012 3456"
+              class="form-input"
+              autocomplete="off"
+              inputmode="numeric"
+              maxlength="23"
+              required
+            />
+            <span class="error-message" id="numberError"></span>
+            <span class="card-type" id="cardType">Detecting...</span>
+          </div>
+
+          <!-- Expiry Date and CVV Row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expiryDate" class="form-label">Expiry Date</label>
+              <input
+                type="text"
+                id="expiryDate"
+                placeholder="MM/YY"
+                class="form-input"
+                autocomplete="off"
+                maxlength="5"
+                required
+              />
+              <span class="error-message" id="expiryError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="cvv" class="form-label">CVV</label>
+              <input
+                type="password"
+                id="cvv"
+                placeholder="123"
+                class="form-input"
+                autocomplete="off"
+                inputmode="numeric"
+                maxlength="4"
+                required
+              />
+              <span class="error-message" id="cvvError"></span>
+            </div>
+          </div>
+
+          <!-- Amount -->
+          <div class="form-group">
+            <label for="amount" class="form-label">Amount ($)</label>
+            <input
+              type="number"
+              id="amount"
+              placeholder="0.00"
+              class="form-input"
+              step="0.01"
+              min="0.01"
+              max="999999.99"
+              required
+            />
+            <span class="error-message" id="amountError"></span>
+          </div>
+
+          <!-- Encryption Status -->
+          <div class="encryption-status" id="encryptionStatus" style="display: none;">
+            <div class="status-icon">🔐</div>
+            <div class="status-text" id="statusText">Encrypting your data...</div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              <span class="btn-text">🔐 Process Secure Payment</span>
+              <span class="btn-loader" id="btnLoader" style="display: none;">●●●</span>
+            </button>
+            <button type="reset" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section" id="resultsSection" style="display: none;">
+        <div class="results-card" id="resultsCard">
+          <div class="results-header">
+            <h3>✅ Payment Processed Successfully</h3>
+            <button type="button" class="close-btn" onclick="document.getElementById('resultsSection').style.display = 'none'">×</button>
+          </div>
+          <div class="results-content">
+            <div class="result-item">
+              <span class="result-label">Transaction ID:</span>
+              <span class="result-value" id="resultTxnId">TXN_...</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Amount:</span>
+              <span class="result-value">$<span id="resultAmount">0.00</span></span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Card:</span>
+              <span class="result-value" id="resultCard">•••• •••• •••• ••••</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Timestamp:</span>
+              <span class="result-value" id="resultTimestamp">-</span>
+            </div>
+            <div class="encryption-details">
+              <p><strong>Encryption Details:</strong></p>
+              <pre id="encryptionDetails"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Debug Info Section (Development Only) -->
+      <section class="debug-section" id="debugSection">
+        <details>
+          <summary>🔧 Debug Information (Development)</summary>
+          <div class="debug-content">
+            <pre id="debugLog"></pre>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        🔒 All data is encrypted on your device before transmission | 
+        <a href="https://github.com/yourusername/secure-card-encryption" target="_blank">GitHub</a> | 
+        <span id="lastUpdate">Last updated: -</span>
+      </p>
+    </footer>
+  </div>
+
+  <script src="encryption.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
